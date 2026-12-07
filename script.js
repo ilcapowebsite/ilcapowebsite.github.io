@@ -1,13 +1,12 @@
 // =========================================================
 // ILCAPO WEBB – FUNKTIONER (samma fil för engelska och svenska)
 // 1. Mobilmeny  2. Sidhuvud vid scroll  3. Aktiv menylänk
-// 4. Paketknappar fyller i formuläret  5. Kontaktformulär (skickas via FormSubmit)  6. Årtal
+// 4. Paketknappar fyller i formuläret  5. Kontaktformulär (skickas via Web3Forms)  6. Årtal
 // =========================================================
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const SV = document.documentElement.lang === "sv";
-const EMAIL = "ilcapoportugal@gmail.com";
 
 /* Texter på båda språken */
 const T = SV ? {
@@ -65,11 +64,12 @@ $$("main section").forEach((s) => io.observe(s));
 $$("[data-plan]").forEach((a) => a.addEventListener("click", () => { $("#package").value = a.dataset.plan; }));
 
 /* 5. KONTAKTFORMULÄR
-   Sidan har ingen egen server, så meddelandet skickas via tjänsten FormSubmit (formsubmit.co)
-   som mejlar det vidare till EMAIL. Första gången måste adressen aktiveras: FormSubmit
-   skickar ett mejl med en aktiveringslänk som man klickar på en gång.
-   Mejladressen visas inte på sidan, den används bara här för att skicka formuläret. */
-const ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+   Sidan har ingen egen server, så meddelandet skickas via tjänsten Web3Forms (web3forms.com)
+   som mejlar det vidare. Nyckeln nedan (access key) pekar på din mejladress, så själva
+   adressen syns inte någonstans i koden. Nyckeln är inte hemlig: den kan bara skicka mejl till dig.
+   Ny nyckel? Skapa den på web3forms.com och byt ut den här. */
+const ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = "0f02a844-bc3e-47c6-8a46-c74043cc2d57";
 const form = $("#contact-form");
 const rules = {
   name: (el) => el.value.trim().length >= 2 ? "" : T.name,
@@ -108,9 +108,10 @@ form.addEventListener("submit", async (e) => {
     [T.labels[2]]: v("company") || "–",
     [T.labels[3]]: v("package"),
     [T.labels[4]]: v("message"),
-    _subject: T.subject + (v("company") ? " – " + v("company") : ""),
-    _template: "table",
-    _honey: form.elements._honey.value // dolt fält: fylls bara i av spambottar
+    access_key: ACCESS_KEY,
+    subject: T.subject + (v("company") ? " – " + v("company") : ""),
+    from_name: "Ilcapo Webb",
+    botcheck: form.elements.botcheck.value // dolt fält: fylls bara i av spambottar
   };
 
   sendBtn.disabled = true;
