@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Ilcapo Webb: "i" och "w" i en ruta -->
+  <rect width="48" height="48" rx="12" fill="#15161a"/>
+  <circle cx="13" cy="14" r="3.2" fill="#e4572e"/>
+  <path d="M13 21v14" stroke="#f6f4ef" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M20 21l4 14 5-10 5 10 4-14" fill="none" stroke="#f6f4ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
