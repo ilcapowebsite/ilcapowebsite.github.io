@@ -211,8 +211,6 @@ header.site.scrolled { border-bottom-color: var(--line); }
 /* ---------- 10. KONTAKT ---------- */
 .contact { display: grid; gap: 2.5rem; align-items: start; }
 .contact h2 { font-size: clamp(2.3rem, 5.5vw, 3.8rem); margin-bottom: 1.1rem; }
-.mail { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.75rem; font-family: var(--serif); font-size: clamp(1.2rem, 2.6vw, 1.6rem); color: var(--on-dark); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: .15rem; word-break: break-all; }
-.mail:hover { color: var(--accent); }
 .contact-facts { display: grid; gap: .5rem; margin-top: 2rem; color: var(--on-dark-muted); font-size: .95rem; }
 .contact-facts li { display: flex; gap: .55rem; align-items: center; }
 .contact-facts .i { color: var(--accent); }
@@ -231,6 +229,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .form .btn { width: 100%; }
 .st { margin-top: 1rem; font-weight: 600; font-size: .95rem; }
 .st:empty { display: none; }
+.st a { color: inherit; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .btn[disabled] { opacity: .65; cursor: wait; }
 .st.good { color: var(--ok); }
 .st.bad { color: var(--error); }
 .fine { margin-top: .8rem; font-size: .84rem; color: var(--muted); text-align: center; }

@@ -1,7 +1,7 @@
 // =========================================================
 // ILCAPO WEBB – FUNKTIONER (samma fil för engelska och svenska)
 // 1. Mobilmeny  2. Sidhuvud vid scroll  3. Aktiv menylänk
-// 4. Paketknappar fyller i formuläret  5. Kontaktformulär  6. Årtal
+// 4. Paketknappar fyller i formuläret  5. Kontaktformulär (skickas via FormSubmit)  6. Årtal
 // =========================================================
 
 const $ = (s) => document.querySelector(s);
@@ -15,7 +15,9 @@ const T = SV ? {
   email: "Skriv en e-postadress, till exempel namn@foretag.se.",
   msg: "Berätta lite om projektet (minst 10 tecken).",
   fix: "Kontrollera de markerade fälten.",
-  opening: "Ditt e-postprogram öppnas med meddelandet ifyllt. Tryck Skicka där. Öppnades inget? Mejla direkt till " + EMAIL + ".",
+  sending: "Skickar …",
+  thanks: "Tack! Ditt meddelande är skickat. Jag svarar oftast inom en dag.",
+  failed: "Det gick inte att skicka just nu. Försök igen om en liten stund.",
   subject: "Ny förfrågan från hemsidan",
   labels: ["Namn", "E-post", "Företag/webbplats", "Paket", "Meddelande"]
 } : {
@@ -23,7 +25,9 @@ const T = SV ? {
   email: "Please enter an email address, e.g. name@company.com.",
   msg: "Tell me a little about the project (at least 10 characters).",
   fix: "Please check the highlighted fields.",
-  opening: "Your email app is opening with the message filled in. Press Send there. Nothing opened? Email me directly at " + EMAIL + ".",
+  sending: "Sending …",
+  thanks: "Thank you! Your message has been sent. I usually reply within a day.",
+  failed: "The message could not be sent right now. Please try again in a moment.",
   subject: "New enquiry from the website",
   labels: ["Name", "Email", "Company/website", "Package", "Message"]
 };
@@ -61,8 +65,11 @@ $$("main section").forEach((s) => io.observe(s));
 $$("[data-plan]").forEach((a) => a.addEventListener("click", () => { $("#package").value = a.dataset.plan; }));
 
 /* 5. KONTAKTFORMULÄR
-   Sidan har ingen server, så formuläret öppnar besökarens e-postprogram med allt ifyllt (mailto).
-   Vill du hellre ta emot meddelanden direkt: koppla formuläret till t.ex. Formspree. */
+   Sidan har ingen egen server, så meddelandet skickas via tjänsten FormSubmit (formsubmit.co)
+   som mejlar det vidare till EMAIL. Första gången måste adressen aktiveras: FormSubmit
+   skickar ett mejl med en aktiveringslänk som man klickar på en gång.
+   Mejladressen visas inte på sidan, den används bara här för att skicka formuläret. */
+const ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
 const form = $("#contact-form");
 const rules = {
   name: (el) => el.value.trim().length >= 2 ? "" : T.name,
@@ -80,23 +87,52 @@ required.forEach((el) => {
   el.addEventListener("blur", () => check(el));
   el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
 });
-form.addEventListener("submit", (e) => {
+const status = $("#form-status");
+const sendBtn = form.querySelector('button[type="submit"]');
+
+function showFailed() {
+  status.className = "st bad";
+  status.textContent = T.failed;
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const status = $("#form-status");
   const bad = required.filter((el) => !check(el));
   if (bad.length) { status.className = "st bad"; status.textContent = T.fix; bad[0].focus(); return; }
+
   const v = (n) => form.elements[n].value.trim();
-  const body = [
-    `${T.labels[0]}: ${v("name")}`,
-    `${T.labels[1]}: ${v("email")}`,
-    `${T.labels[2]}: ${v("company") || "–"}`,
-    `${T.labels[3]}: ${v("package")}`,
-    "",
-    v("message")
-  ].join("\n");
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(T.subject + (v("company") ? " – " + v("company") : ""))}&body=${encodeURIComponent(body)}`;
-  status.className = "st good";
-  status.textContent = T.opening;
+  // Fältnamnen blir rubriker i mejlet du får. "email" blir svarsadress automatiskt.
+  const data = {
+    [T.labels[0]]: v("name"),
+    email: v("email"),
+    [T.labels[2]]: v("company") || "–",
+    [T.labels[3]]: v("package"),
+    [T.labels[4]]: v("message"),
+    _subject: T.subject + (v("company") ? " – " + v("company") : ""),
+    _template: "table",
+    _honey: form.elements._honey.value // dolt fält: fylls bara i av spambottar
+  };
+
+  sendBtn.disabled = true;
+  status.className = "st";
+  status.textContent = T.sending;
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+    form.reset();
+    required.forEach((el) => el.removeAttribute("aria-invalid"));
+    status.className = "st good";
+    status.textContent = T.thanks;
+  } catch (err) {
+    showFailed();
+  } finally {
+    sendBtn.disabled = false;
+  }
 });
 
 /* 6. ÅRTAL */
