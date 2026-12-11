@@ -255,41 +255,47 @@ if (hero && fxBox) {
   }
 }
 
-/* 9. WEBBLÄSAREN I HERON visar mina demosidor i tur och ordning:
-   adressen "skrivs" in och skärmbilden byts. Stängs av vid "minska rörelse". */
+/* 9. SKÄRMARNA I HERON visar mina fem demosidor i tur och ordning.
+   Fyra skärmar (webbläsaren, två bakre kort och mobilen) tar var sin plats
+   i en rullande kö, så samma sida syns aldrig på två skärmar samtidigt.
+   Adressen "skrivs" in i webbläsaren. Stängs av vid "minska rörelse". */
 const shot = $(".hero .browser img");
 const bar = $(".hero .browser-bar em");
-if (shot && bar && !calm) {
+const back1 = $(".hero .s1 img");
+const back2 = $(".hero .s2 img");
+const mob = $(".hero .phone img");
+if (shot && bar && back1 && back2 && mob && !calm) {
   const dir = shot.getAttribute("src").replace(/[^/]*$/, "");
-  const sites = SV ? [
-    ["norrby-bilservice", "norrby-bilservice.jpg", "Norrby Bilservice: startsida med bokning via registreringsnummer"],
-    ["urbancuts", "urban-cuts.jpg", "Urban Cuts: mörk startsida för en barberare"],
-    ["ryden-bygg", "ryden-bygg.jpg", "Rydén Bygg: grön startsida om renoveringar"],
-    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "Tassbo Hunddagis: sandfärgad startsida med två hundar"],
-    ["vvskungarna", "vvskungarna.jpg", "VVS KUNGARNA: ljusblå startsida om ventilation och VVS"],
-  ] : [
-    ["norrby-bilservice", "norrby-bilservice.jpg", "Norrby Bilservice home page with booking by licence plate"],
-    ["urbancuts", "urban-cuts.jpg", "Urban Cuts: dark home page for a barber shop"],
-    ["ryden-bygg", "ryden-bygg.jpg", "Rydén Bygg: green home page about renovations"],
-    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "Tassbo Hunddagis: sand-coloured home page with two dogs"],
-    ["vvskungarna", "vvskungarna.jpg", "VVS KUNGARNA: light blue home page about ventilation and plumbing"],
+  // [adress, datorbild, mobilbild, namn, beskrivning]
+  const sites = [
+    ["norrby-bilservice", "norrby-bilservice.jpg", "norrby-mobil.jpg", "Norrby Bilservice", SV ? "startsida med bokning via registreringsnummer" : "home page with booking by licence plate"],
+    ["ryden-bygg", "ryden-bygg.jpg", "ryden-mobil.jpg", "Rydén Bygg", SV ? "grön startsida om renoveringar" : "green home page about renovations"],
+    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "tassbo-mobil.jpg", "Tassbo Hunddagis", SV ? "sandfärgad startsida med två hundar" : "sand-coloured home page with two dogs"],
+    ["urbancuts", "urban-cuts.jpg", "urban-mobil.jpg", "Urban Cuts", SV ? "mörk startsida för en barberare" : "dark home page for a barber shop"],
+    ["vvskungarna", "vvskungarna.jpg", "vvs-mobil.jpg", "VVS KUNGARNA", SV ? "ljusblå startsida om ventilation och VVS" : "light blue home page about ventilation and plumbing"],
   ];
+  // Ladda alla bilder i förväg så bytet går mjukt
+  sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
   const host = "ilcapowebsite.github.io/";
-  let k = 0;
+  const at = (n) => sites[n % sites.length];
+  let k = 0; // webbläsaren visar sites[k], kort 1 k+1, kort 2 k+2, mobilen k+3
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const next = async () => {
     k = (k + 1) % sites.length;
-    const [path, file, alt] = sites[k];
-    const img = new Image(); img.src = dir + file; // ladda i förväg
+    const [path] = at(k);
     bar.classList.add("typing");
     let t = bar.textContent;
     while (t.length > host.length) { t = t.slice(0, -1); bar.textContent = t; await wait(22); }
     for (const ch of path) { t += ch; bar.textContent = t; await wait(55); }
     bar.classList.remove("typing");
-    shot.classList.add("swap");
+    const all = [shot, back1, back2, mob];
+    all.forEach((im) => im.classList.add("swap"));
     await wait(450);
-    shot.src = dir + file; shot.alt = alt;
-    shot.classList.remove("swap");
+    shot.src = dir + at(k)[1];     shot.alt = at(k)[3] + ": " + at(k)[4];
+    back1.src = dir + at(k + 1)[1];
+    back2.src = dir + at(k + 2)[1];
+    mob.src = dir + at(k + 3)[2];  mob.alt = at(k + 3)[3] + (SV ? " i en mobil" : " on a phone");
+    all.forEach((im) => im.classList.remove("swap"));
   };
   let busy = false;
   setInterval(async () => {
@@ -297,4 +303,3 @@ if (shot && bar && !calm) {
     busy = true; try { await next(); } finally { busy = false; }
   }, 5200);
 }
-

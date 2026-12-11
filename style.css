@@ -417,9 +417,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   animation: float 6s ease-in-out infinite; }
 .chip .i { width: 15px; height: 15px; color: var(--accent-2); }
 .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d27d; box-shadow: 0 0 8px rgba(52, 210, 125, .8); order: 3; }
-.c1 { left: -14px; top: 22%; }
+.c1 { left: -14px; top: 58%; }
 .c2 { left: 10%; bottom: 4px; animation-delay: -2s; }
-.c3 { right: 18%; top: -16px; animation-delay: -4s; }
+.c3 { right: 26%; top: -22px; animation-delay: -4s; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (max-width: 520px) { .c3 { display: none; } .c1 { left: -6px; } }
 
@@ -439,8 +439,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 @keyframes scan { 0% { transform: translateY(-100px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--scan-end, 420px)); opacity: 0; } }
 
 /* Byte av skärmbild: tonar ut/in */
-.hero .browser img { transition: opacity .45s ease, filter .45s ease; }
-.hero .browser img.swap { opacity: 0; filter: blur(6px); }
+.devices img { transition: opacity .45s ease, filter .45s ease; }
+.devices img.swap { opacity: 0; filter: blur(6px); }
 
 /* Blinkande markör i adressfältet medan det "skrivs" */
 .browser-bar em.typing::after { content: "▍"; margin-left: 1px; color: var(--accent-2); animation: caret .7s steps(1) infinite; }
@@ -476,11 +476,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 40px -12px rgba(168, 85, 247, .45);
   transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .stack img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.stack::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 16, 36, .15), rgba(11, 16, 36, .55)); }
-.s1 { width: 58%; left: -6%; top: -15%;
-  transform: translateZ(-140px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
-.s2 { width: 52%; right: -10%; top: -6%;
-  transform: translateZ(-220px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+.stack::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11, 16, 36, .25)); }
+.s1 { width: 60%; left: -8%; top: -17%;
+  transform: translateZ(-60px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+.s2 { width: 56%; right: -12%; top: -9%;
+  transform: translateZ(-100px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
 /* Guppar med "translate" så att djup och vinkel i "transform" får vara kvar */
 .s1 { animation: float-deep 8s ease-in-out infinite; }
 .s2 { animation: float-deep 9s -3s ease-in-out infinite; }
