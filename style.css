@@ -285,3 +285,28 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .work-media { display: block; text-decoration: none; }
 .dark h1 em, .dark h2 em { color: var(--accent); }
 .principles li { align-content: start; }
+
+/* ---------- OM MIG (platshållare tills riktigt foto finns) ---------- */
+.about-sec { background: var(--soft); }
+.about { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.about-photo { max-width: 200px; }
+.monogram { aspect-ratio: 4 / 5; border-radius: var(--r); display: grid; place-items: center; background: radial-gradient(120% 90% at 20% 10%, #2a2b31, var(--ink)); color: var(--on-dark); font-family: var(--serif); font-style: italic; font-size: clamp(4rem, 12vw, 6.5rem); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+.monogram::after { content: ""; position: absolute; inset: auto -20% -35% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .9; }
+.about-photo figcaption { margin-top: .8rem; font-size: .9rem; color: var(--muted); }
+.about h2 { margin-bottom: 1rem; }
+.about-text { margin-top: 1rem; max-width: 40rem; }
+.about-facts { display: grid; gap: .55rem; margin-top: 1.5rem; }
+.about-facts li { display: flex; gap: .6rem; align-items: center; font-weight: 600; }
+.about-facts .i { color: var(--accent-text); flex: none; }
+.fine a { color: inherit; }
+@media (min-width: 900px) { .about { grid-template-columns: 340px 1fr; } .about-photo { max-width: 340px; } }
+
+/* ---------- ENKEL TEXTSIDA (integritet, 404) ---------- */
+.doc { max-width: 44rem; padding-block: clamp(3rem, 8vw, 5rem); }
+.doc h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 1rem; }
+.doc h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+.doc p, .doc li { color: var(--muted); }
+.doc ul { padding-left: 1.2rem; list-style: disc; display: grid; gap: .3rem; }
+.doc a { color: var(--accent-text); }
+.doc .btn { margin-top: 1.5rem; }
+.doc .eyebrow { color: var(--accent-text); }
