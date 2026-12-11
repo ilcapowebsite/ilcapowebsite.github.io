@@ -2,8 +2,8 @@
 <html lang="sv" data-hero="ljus">
 <head>
   <meta charset="utf-8">
-  <!-- Visa en annan hero-version: lägg till ?hero=norrsken eller ?hero=ramar i adressen -->
-  <script>try{var h=new URLSearchParams(location.search).get("hero");if(/^(ljus|norrsken|ramar)$/.test(h))document.documentElement.setAttribute("data-hero",h)}catch(e){}</script>
+  <!-- Hero-version: "ljus" eller "mork". Standard står i data-hero ovan. Förhandsvisa den andra med ?hero=mork eller ?hero=ljus -->
+  <script>try{var h=new URLSearchParams(location.search).get("hero");if(/^(ljus|mork)$/.test(h))document.documentElement.setAttribute("data-hero",h)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ilcapo Webb – hemsidor som ger småföretag fler kunder</title>
   <meta name="description" content="Snabba, mobilvänliga hemsidor för små företag – med bokning, tydliga priser och fast pris. Se arbeten och begär en kostnadsfri offert.">

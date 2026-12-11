@@ -492,7 +492,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 
 /* =========================================================
    16. LJUS HERO (2026-12-11). Gäller bara när <html data-hero="ljus"> (standard).
-   Byt version med ?hero=norrsken eller ?hero=ramar i adressen. Kontrast: mörk text #0b0c10 mot #fbf8f5 >18:1,
+   Byt version med ?hero=mork i adressen. Standard sätts i <html data-hero> i båda index.html. Kontrast: mörk text #0b0c10 mot #fbf8f5 >18:1,
    grå text #5a5d66 >6:1, orange rubrikord #c8461f >4.5:1.
    ========================================================= */
 /* Sidhuvud: ljust glas */
@@ -544,16 +544,16 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 [data-hero="ljus"] .strip .i { color: var(--accent-text); }
 
 /* =========================================================
-   17. VERSION "RAMAR" (tips 1): norrskenet, men skärmarna får ljusa ramar
+   17. VERSION "MÖRK" (data-hero="mork"): norrskenet + ljusa ramar på skärmarna
    och en mjuk glöd så att demosidorna lyser fram mot det mörka.
    ========================================================= */
-[data-hero="ramar"] .hero .browser { background: #fff; border: 1px solid rgba(255, 255, 255, .8);
+[data-hero="mork"] .hero .browser { background: #fff; border: 1px solid rgba(255, 255, 255, .8);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, .07), 0 40px 80px -20px rgba(0, 0, 0, .75), 0 0 90px -10px rgba(255, 190, 150, .45); }
-[data-hero="ramar"] .hero .browser-bar { background: #f1f2f4; border-bottom-color: var(--line); }
-[data-hero="ramar"] .hero .browser-bar span { background: #d3d5db; }
-[data-hero="ramar"] .hero .browser-bar em { background: #fff; color: var(--muted); }
-[data-hero="ramar"] .stack { background: #fff; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 0 0 5px rgba(255, 255, 255, .05), 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 50px -12px rgba(196, 170, 255, .5); }
-[data-hero="ramar"] .phone { background: #f4f5f7; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .07), 0 30px 60px -10px rgba(0, 0, 0, .75), 0 0 60px -10px rgba(255, 190, 150, .4); }
+[data-hero="mork"] .hero .browser-bar { background: #f1f2f4; border-bottom-color: var(--line); }
+[data-hero="mork"] .hero .browser-bar span { background: #d3d5db; }
+[data-hero="mork"] .hero .browser-bar em { background: #fff; color: var(--muted); }
+[data-hero="mork"] .stack { background: #fff; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 0 0 5px rgba(255, 255, 255, .05), 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 50px -12px rgba(196, 170, 255, .5); }
+[data-hero="mork"] .phone { background: #f4f5f7; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .07), 0 30px 60px -10px rgba(0, 0, 0, .75), 0 0 60px -10px rgba(255, 190, 150, .4); }
 
 /* =========================================================
    18. MJUKT BILDBYTE: den nya bilden läggs ovanpå den gamla och tonar in,
