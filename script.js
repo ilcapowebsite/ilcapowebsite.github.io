@@ -280,6 +280,25 @@ if (shot && bar && back1 && back2 && mob && !calm) {
   const at = (n) => sites[n % sites.length];
   let k = 0; // webbläsaren visar sites[k], kort 1 k+1, kort 2 k+2, mobilen k+3
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ready = (im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+  // Mjukt byte: en kopia med den nya bilden läggs exakt ovanpå och tonar in.
+  // Först när den nya bilden är helt färdig byts originalet och kopian tas bort,
+  // så skärmen är aldrig tom eller vit.
+  const crossfade = async (img, src, alt) => {
+    const pre = new Image(); pre.src = src;
+    await ready(pre);
+    const g = img.cloneNode();
+    g.className = "ghost"; g.alt = ""; g.src = src;
+    g.style.left = img.offsetLeft + "px"; g.style.top = img.offsetTop + "px";
+    g.style.width = img.offsetWidth + "px"; g.style.height = img.offsetHeight + "px";
+    img.after(g);
+    await ready(g);
+    requestAnimationFrame(() => g.classList.add("in"));
+    await wait(650);
+    img.src = src; if (alt) img.alt = alt;
+    await ready(img);
+    g.remove();
+  };
   const next = async () => {
     k = (k + 1) % sites.length;
     const [path] = at(k);
@@ -288,14 +307,12 @@ if (shot && bar && back1 && back2 && mob && !calm) {
     while (t.length > host.length) { t = t.slice(0, -1); bar.textContent = t; await wait(22); }
     for (const ch of path) { t += ch; bar.textContent = t; await wait(55); }
     bar.classList.remove("typing");
-    const all = [shot, back1, back2, mob];
-    all.forEach((im) => im.classList.add("swap"));
-    await wait(450);
-    shot.src = dir + at(k)[1];     shot.alt = at(k)[3] + ": " + at(k)[4];
-    back1.src = dir + at(k + 1)[1];
-    back2.src = dir + at(k + 2)[1];
-    mob.src = dir + at(k + 3)[2];  mob.alt = at(k + 3)[3] + (SV ? " i en mobil" : " on a phone");
-    all.forEach((im) => im.classList.remove("swap"));
+    await Promise.all([
+      crossfade(shot, dir + at(k)[1], at(k)[3] + ": " + at(k)[4]),
+      crossfade(back1, dir + at(k + 1)[1]),
+      crossfade(back2, dir + at(k + 2)[1]),
+      crossfade(mob, dir + at(k + 3)[2], at(k + 3)[3] + (SV ? " i en mobil" : " on a phone")),
+    ]);
   };
   let busy = false;
   setInterval(async () => {
