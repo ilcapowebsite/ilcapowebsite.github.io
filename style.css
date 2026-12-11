@@ -489,3 +489,53 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 @media (prefers-reduced-motion: reduce) {
   .hero::after, .s1, .s2 { animation: none; }
 }
+
+/* =========================================================
+   16. LJUS HERO (2026-12-11). Ersätter norrskenet ovan utan att ta bort det:
+   reglerna här skriver över färgerna. Norrskensversionen finns i grenen
+   "norrsken-version". Kontrast: mörk text #0b0c10 mot #fbf8f5 >18:1,
+   grå text #5a5d66 >6:1, orange rubrikord #c8461f >4.5:1.
+   ========================================================= */
+/* Sidhuvud: ljust glas */
+header.site { background: rgba(255, 255, 255, .86); color: var(--ink); border-bottom-color: var(--line); }
+header.site :focus-visible, .hero :focus-visible { outline-color: var(--accent-text); }
+.logo img { box-shadow: 0 0 0 1px var(--line); }
+.tg { background: #fff; border-color: var(--line); color: var(--ink); }
+#menu { background: #fff; border-bottom-color: var(--line); box-shadow: 0 24px 40px rgba(40, 30, 80, .12); }
+#menu a { color: var(--ink); border-bottom-color: var(--line); }
+.lang { border-color: var(--line); color: var(--muted); }
+.lang:hover { color: var(--ink); border-color: #c9cbd2; }
+@media (min-width: 900px) {
+  #menu { background: none; box-shadow: none; }
+  #menu a { color: var(--muted); }
+  #menu a:hover, #menu a.active { color: var(--ink); }
+}
+
+/* Heron: varm vit botten med pastellmoln */
+.hero { background: #fbf8f5; color: var(--ink); }
+.hero::before { background-image: linear-gradient(rgba(11, 16, 36, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 16, 36, .06) 1px, transparent 1px); }
+.hero::after { filter: blur(50px); background:
+  radial-gradient(32% 30% at 72% 34%, rgba(255, 170, 130, .65), transparent 70%),
+  radial-gradient(30% 28% at 88% 74%, rgba(196, 170, 255, .65), transparent 70%),
+  radial-gradient(28% 26% at 50% 90%, rgba(150, 220, 235, .55), transparent 70%),
+  radial-gradient(30% 24% at 36% 6%, rgba(255, 214, 170, .6), transparent 70%); }
+.hero-net { opacity: .45; }
+.hero h1 { color: var(--ink); }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero h1 em { background-image: linear-gradient(100deg, #b23f1c 0%, #c8461f 30%, #e0603a 50%, #c8461f 70%, #b23f1c 100%); }
+}
+.hero .sub, .hero-points { color: var(--muted); }
+.hero-points .i { color: var(--accent-text); }
+.avail { color: var(--ink); background: #fff; border-color: var(--line); }
+.hero .btn.line { color: var(--ink); border-color: #c9cbd2; }
+@media (hover: hover) { .hero .btn.line:hover { background: #fff; border-color: var(--ink); color: var(--ink); } }
+
+/* Ramar och etiketter i ljust glas */
+.hero .browser { background: #fff; border-color: var(--line); box-shadow: 0 40px 80px -30px rgba(40, 30, 80, .35), 0 0 0 1px rgba(255, 255, 255, .6); }
+.hero .browser-bar { background: #f1f2f4; border-bottom-color: var(--line); }
+.hero .browser-bar span { background: #d3d5db; }
+.hero .browser-bar em { background: #fff; color: var(--muted); }
+.stack { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -24px rgba(40, 30, 80, .4); }
+.phone { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -20px rgba(40, 30, 80, .45); }
+.chip { background: rgba(255, 255, 255, .88); color: var(--ink); border-color: var(--line); box-shadow: 0 12px 30px -10px rgba(40, 30, 80, .3); }
+.chip .i { color: var(--accent-text); }
