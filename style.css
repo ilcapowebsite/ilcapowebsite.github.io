@@ -366,9 +366,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 
 /* Ljuskägla + rutnät som lyser upp runt muspekaren (--mx/--my sätts i script.js) */
 .hero-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 154, 77, .09), transparent 65%); }
+  background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 154, 77, .16), transparent 65%); }
 .hero-fx::before { content: ""; position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(255, 154, 77, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 154, 77, .22) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 154, 77, .4) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 154, 77, .4) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%); mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%);
   opacity: var(--fx-on, 0); transition: opacity .4s; }
@@ -396,8 +396,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .hero-grid { perspective: 1400px; }
 .devices { transform-style: preserve-3d; }
 .devices > .browser, .devices > .phone, .devices > .chips { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
-.devices > .browser { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-.devices > .phone { transform: translateZ(40px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+/* Vilar i en tydlig 3D-vinkel även utan mus; musen vrider vidare */
+.devices > .browser { transform: rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+.devices > .phone { transform: translateZ(60px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
 
 /* Ljusstrimma som snurrar runt webbläsarramen */
 .hero .browser { position: relative; }
@@ -426,7 +427,27 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .avail::before { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(52, 210, 125, .16), 0 0 12px rgba(52, 210, 125, .6); } 50% { box-shadow: 0 0 0 7px rgba(52, 210, 125, .06), 0 0 18px rgba(52, 210, 125, .9); } }
 
+/* 14. MER HIGH-TECH: partikelnät, skanner, skrivande adressfält */
+/* Partikelnätet (ritas av script.js) – svagare till vänster så texten syns */
+.hero-net { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); }
+
+/* Skannerlinje som sveper ner över skärmbilden */
+.hero .browser::before { content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 90px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 154, 77, .14) 70%, rgba(255, 190, 140, .7) 98%, transparent);
+  mix-blend-mode: screen; animation: scan 4.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+@keyframes scan { 0% { transform: translateY(-100px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--scan-end, 420px)); opacity: 0; } }
+
+/* Byte av skärmbild: tonar ut/in */
+.hero .browser img { transition: opacity .45s ease, filter .45s ease; }
+.hero .browser img.swap { opacity: 0; filter: blur(6px); }
+
+/* Blinkande markör i adressfältet medan det "skrivs" */
+.browser-bar em.typing::after { content: "▍"; margin-left: 1px; color: var(--accent-2); animation: caret .7s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .hero .browser::before, .hero .browser::after { display: none; }
   .hero-fx::before { display: none; }
   .devices > .browser, .devices > .phone { transform: none !important; }
 }

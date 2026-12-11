@@ -160,8 +160,8 @@ if (hero && fine && !calm) {
         const d = devices.getBoundingClientRect();
         const nx = (e.clientX - (d.left + d.width / 2)) / r.width;   // ca -0.5 … 0.5
         const ny = (e.clientY - (d.top + d.height / 2)) / r.height;
-        devices.style.setProperty("--ry", (nx * 8).toFixed(2) + "deg");
-        devices.style.setProperty("--rx", (-ny * 6).toFixed(2) + "deg");
+        devices.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
+        devices.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
       }
     });
   });
@@ -170,3 +170,131 @@ if (hero && fine && !calm) {
     if (devices) { devices.style.setProperty("--rx", "0deg"); devices.style.setProperty("--ry", "0deg"); }
   });
 }
+
+
+/* 8. PARTIKELNÄT i heron: prickar som rör sig och binds ihop med linjer,
+   och dras mot muspekaren. Pausas när heron inte syns eller fliken är dold.
+   Vid "minska rörelse" ritas en stilla bild. */
+const fxBox = $(".hero-fx");
+if (hero && fxBox) {
+  const cv = document.createElement("canvas");
+  cv.className = "hero-net";
+  fxBox.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, pts = [], mouse = null, onScreen = true, running = false;
+
+  const build = () => {
+    const r = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(85, Math.max(28, (W * H) / 15000)));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+    }));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const L = 140;
+    for (const p of pts) {
+      if (!calm) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        if (mouse) { // dras svagt mot musen
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < 220 && d > 1) { p.x += dx / d * 0.35; p.y += dy / d * 0.35; }
+        }
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) {
+          ctx.strokeStyle = "rgba(255,154,77," + ((1 - d / L) * 0.32).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (d < 200) {
+          ctx.strokeStyle = "rgba(255,190,140," + ((1 - d / 200) * 0.6).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(255,214,180,.75)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+
+  const loop = () => {
+    if (!onScreen || document.hidden || calm) { running = false; return; }
+    draw();
+    requestAnimationFrame(loop);
+  };
+  const start = () => { if (!running && !calm) { running = true; requestAnimationFrame(loop); } };
+
+  build(); draw(); start();
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 200); });
+  document.addEventListener("visibilitychange", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; start(); }).observe(hero);
+  }
+  if (fine) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    hero.addEventListener("pointerleave", () => { mouse = null; });
+  }
+}
+
+/* 9. WEBBLÄSAREN I HERON visar mina demosidor i tur och ordning:
+   adressen "skrivs" in och skärmbilden byts. Stängs av vid "minska rörelse". */
+const shot = $(".hero .browser img");
+const bar = $(".hero .browser-bar em");
+if (shot && bar && !calm) {
+  const dir = shot.getAttribute("src").replace(/[^/]*$/, "");
+  const sites = SV ? [
+    ["norrby-bilservice", "norrby-bilservice.jpg", "Norrby Bilservice: startsida med bokning via registreringsnummer"],
+    ["urbancuts", "urban-cuts.jpg", "Urban Cuts: mörk startsida för en barberare"],
+    ["ryden-bygg", "ryden-bygg.jpg", "Rydén Bygg: grön startsida om renoveringar"],
+    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "Tassbo Hunddagis: sandfärgad startsida med två hundar"],
+    ["vvskungarna", "vvskungarna.jpg", "VVS KUNGARNA: ljusblå startsida om ventilation och VVS"],
+  ] : [
+    ["norrby-bilservice", "norrby-bilservice.jpg", "Norrby Bilservice home page with booking by licence plate"],
+    ["urbancuts", "urban-cuts.jpg", "Urban Cuts: dark home page for a barber shop"],
+    ["ryden-bygg", "ryden-bygg.jpg", "Rydén Bygg: green home page about renovations"],
+    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "Tassbo Hunddagis: sand-coloured home page with two dogs"],
+    ["vvskungarna", "vvskungarna.jpg", "VVS KUNGARNA: light blue home page about ventilation and plumbing"],
+  ];
+  const host = "ilcapowebsite.github.io/";
+  let k = 0;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const next = async () => {
+    k = (k + 1) % sites.length;
+    const [path, file, alt] = sites[k];
+    const img = new Image(); img.src = dir + file; // ladda i förväg
+    bar.classList.add("typing");
+    let t = bar.textContent;
+    while (t.length > host.length) { t = t.slice(0, -1); bar.textContent = t; await wait(22); }
+    for (const ch of path) { t += ch; bar.textContent = t; await wait(55); }
+    bar.classList.remove("typing");
+    shot.classList.add("swap");
+    await wait(450);
+    shot.src = dir + file; shot.alt = alt;
+    shot.classList.remove("swap");
+  };
+  let busy = false;
+  setInterval(async () => {
+    if (busy || document.hidden) return;
+    busy = true; try { await next(); } finally { busy = false; }
+  }, 5200);
+}
+
