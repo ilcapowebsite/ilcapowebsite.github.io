@@ -138,3 +138,35 @@ form.addEventListener("submit", async (e) => {
 
 /* 6. ÅRTAL */
 $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
+
+/* 7. HERO-EFFEKTER: ljuskägla som följer musen och lätt 3D-lutning.
+   Bara på datorer med mus, och aldrig om besökaren har valt "minska rörelse". */
+const hero = $(".hero");
+const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (hero && fine && !calm) {
+  const devices = $(".devices");
+  let raf = 0;
+  hero.addEventListener("pointermove", (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty("--mx", x + "px");
+      hero.style.setProperty("--my", y + "px");
+      hero.style.setProperty("--fx-on", "1");
+      if (devices) {
+        const d = devices.getBoundingClientRect();
+        const nx = (e.clientX - (d.left + d.width / 2)) / r.width;   // ca -0.5 … 0.5
+        const ny = (e.clientY - (d.top + d.height / 2)) / r.height;
+        devices.style.setProperty("--ry", (nx * 8).toFixed(2) + "deg");
+        devices.style.setProperty("--rx", (-ny * 6).toFixed(2) + "deg");
+      }
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--fx-on", "0");
+    if (devices) { devices.style.setProperty("--rx", "0deg"); devices.style.setProperty("--ry", "0deg"); }
+  });
+}

@@ -357,3 +357,76 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   13. HERO-EFFEKTER (Drasner: rörelse med syfte, 150–300 ms för interaktion,
+   långsamma loopar i bakgrunden; allt stängs av med prefers-reduced-motion)
+   ========================================================= */
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Ljuskägla + rutnät som lyser upp runt muspekaren (--mx/--my sätts i script.js) */
+.hero-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 154, 77, .09), transparent 65%); }
+.hero-fx::before { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255, 154, 77, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 154, 77, .22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%); mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%);
+  opacity: var(--fx-on, 0); transition: opacity .4s; }
+
+/* Glöden bakom skärmbilderna andas långsamt */
+.hero::after { animation: glow-drift 14s ease-in-out infinite alternate; }
+@keyframes glow-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 40px) scale(1.12); } }
+
+/* Inglidning när sidan laddas, i tur och ordning */
+.hero-grid > div:first-child > * { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-grid > div:first-child > :nth-child(2) { animation-delay: .08s; }
+.hero-grid > div:first-child > :nth-child(3) { animation-delay: .16s; }
+.hero-grid > div:first-child > :nth-child(4) { animation-delay: .24s; }
+.hero-grid > div:first-child > :nth-child(5) { animation-delay: .32s; }
+.devices { animation: rise 1s .25s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Gradienttexten glider sakta */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero h1 em { background-image: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 30%, #ffd2a8 50%, var(--accent-2) 70%, var(--accent) 100%); background-size: 220% 100%; animation: shimmer 7s linear infinite; }
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+
+/* 3D-lutning av skärmbilderna (--rx/--ry sätts i script.js) */
+.hero-grid { perspective: 1400px; }
+.devices { transform-style: preserve-3d; }
+.devices > .browser, .devices > .phone, .devices > .chips { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.devices > .browser { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.devices > .phone { transform: translateZ(40px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* Ljusstrimma som snurrar runt webbläsarramen */
+.hero .browser { position: relative; }
+.hero .browser::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--beam), transparent 0 72%, rgba(255, 154, 77, .0) 74%, #ff9a4d 84%, #e4572e 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam 6s linear infinite; }
+@keyframes beam { to { --beam: 360deg; } }
+
+/* Svävande etiketter runt skärmbilderna */
+.chips { position: absolute; inset: 0; pointer-events: none; transform: translateZ(70px); }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .75rem; border-radius: 10px;
+  background: rgba(17, 19, 25, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6);
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .03em; color: var(--on-dark); white-space: nowrap;
+  animation: float 6s ease-in-out infinite; }
+.chip .i { width: 15px; height: 15px; color: var(--accent-2); }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d27d; box-shadow: 0 0 8px rgba(52, 210, 125, .8); order: 3; }
+.c1 { left: -14px; top: 22%; }
+.c2 { left: 10%; bottom: 4px; animation-delay: -2s; }
+.c3 { right: 18%; top: -16px; animation-delay: -4s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 520px) { .c3 { display: none; } .c1 { left: -6px; } }
+
+/* Ljuspunkt i "Tar emot nya projekt" pulserar */
+.avail::before { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(52, 210, 125, .16), 0 0 12px rgba(52, 210, 125, .6); } 50% { box-shadow: 0 0 0 7px rgba(52, 210, 125, .06), 0 0 18px rgba(52, 210, 125, .9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fx::before { display: none; }
+  .devices > .browser, .devices > .phone { transform: none !important; }
+}

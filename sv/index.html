@@ -80,6 +80,8 @@
 
 <!-- HERO (Krug/Miller: vad, för vem och nästa steg – direkt) -->
 <section class="hero">
+  <!-- Effekter: ljuskägla som följer musen + rutnät som lyser upp (styrs av script.js, avstängt vid "minska rörelse") -->
+  <div class="hero-fx" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
       <p class="avail">Tar emot nya projekt</p>
@@ -100,6 +102,11 @@
         <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>ilcapowebsite.github.io/norrby-bilservice</em></div>
         <img src="../images/norrby-bilservice.jpg" width="1200" height="750" alt="Startsidan för Norrby Bilservice med bokning via registreringsnummer" fetchpriority="high">
       </div>
+      <ul class="chips" aria-hidden="true">
+        <li class="chip c1"><svg class="i"><use href="#i-access"/></svg>WCAG 2.2 AA</li>
+        <li class="chip c2"><svg class="i"><use href="#i-bolt"/></svg>Core Web Vitals</li>
+        <li class="chip c3"><svg class="i"><use href="#i-cal"/></svg>Onlinebokning</li>
+      </ul>
       <div class="phone"><img src="../images/urban-mobil.jpg" width="390" height="844" alt="Urban Cuts i mobilen"></div>
     </div>
   </div>
