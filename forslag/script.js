@@ -276,7 +276,7 @@ if (shot && bar && back1 && back2 && mob && !calm) {
   ];
   // Ladda alla bilder i förväg så bytet går mjukt
   sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
-  const host = "ilcapowebsite.github.io/";
+  const host = "avwdesign.github.io/";
   const at = (n) => sites[n % sites.length];
   let k = 0; // webbläsaren visar sites[k], kort 1 k+1, kort 2 k+2, mobilen k+3
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
