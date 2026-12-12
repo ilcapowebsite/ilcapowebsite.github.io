@@ -1,5 +1,5 @@
 /* =========================================================
-   ILCAPO WEBB – STIL (gemensam för engelska och svenska sidan)
+   AVW DESIGN – STIL (gemensam för engelska och svenska sidan)
    Riktning (2026-12-11): "high-tech men stilren" – mörk hero och sidhuvud,
    Inter + monospace-etiketter, tunna linjer, rutnät och en svag orange glöd.
    Mobil först: grundreglerna gäller mobilen, @media (min-width) lägger till.
@@ -295,7 +295,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .about-sec { background: var(--soft); border-block: 1px solid var(--line); }
 .about { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .about-photo { max-width: 200px; }
-.monogram { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 5; border-radius: var(--r); display: grid; place-items: center; background: var(--night); color: #fff; font-weight: 700; letter-spacing: -.06em; font-size: clamp(3.5rem, 11vw, 6rem); box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, .06); }
+.monogram { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 5; border-radius: var(--r); display: grid; place-items: center; background: var(--night); color: #fff; font-weight: 700; letter-spacing: -.06em; font-size: clamp(3rem, 9vw, 5rem); box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, .06); }
 .monogram::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--night-line) 1px, transparent 1px), linear-gradient(90deg, var(--night-line) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 75%); }
 .monogram::after { content: ""; position: absolute; z-index: -1; width: 80%; aspect-ratio: 1; right: -25%; bottom: -30%; border-radius: 50%; background: radial-gradient(closest-side, rgba(228, 87, 46, .7), rgba(255, 154, 77, .15) 60%, transparent); }
 .about-photo figcaption { margin-top: .8rem; font-family: var(--mono); font-size: .76rem; letter-spacing: .03em; color: var(--muted); }

@@ -1,5 +1,5 @@
 // =========================================================
-// ILCAPO WEBB – FUNKTIONER (samma fil för engelska och svenska)
+// AVW DESIGN – FUNKTIONER (samma fil för engelska och svenska)
 // 1. Mobilmeny  2. Sidhuvud vid scroll  3. Aktiv menylänk
 // 4. Paketknappar fyller i formuläret  5. Kontaktformulär (skickas via Web3Forms)  6. Årtal
 // =========================================================
@@ -110,7 +110,7 @@ form.addEventListener("submit", async (e) => {
     [T.labels[4]]: v("message"),
     access_key: ACCESS_KEY,
     subject: T.subject + (v("company") ? " – " + v("company") : ""),
-    from_name: "Ilcapo Webb",
+    from_name: "AvW Design",
     botcheck: form.elements.botcheck.value // dolt fält: fylls bara i av spambottar
   };
 
